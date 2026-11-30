@@ -1,6 +1,6 @@
 # Brain Tumor Classification from MRI Images Using Deep Learning and Image Processing Techniques
 
-ARTI 407 – Image Processing, Imam Abdulrahman bin Faisal University
+ARTI 404 – Image Processing, Imam Abdulrahman bin Faisal University
 
 **Team members:** Sarah Abdulrahman Al-Anzi (Leader), Haya Abdu Hakami, Danah Alhajri, Aseel AlQhtani, Rimas Alotaibi
 
@@ -12,7 +12,7 @@ This project classifies brain MRI images into four classes (glioma, meningioma, 
 
 ## Pipeline
 1. Data exploration (class balance, image sizes, samples)
-2. Preprocessing: resize to 224×224, 3×3 median filter, CLAHE
+2. Preprocessing: grayscale, resize to 224×224, 3×3 median filter, CLAHE
 3. Data augmentation (flip, rotation, translation, zoom) on training images only
 4. Models: CNN from scratch, VGG16, ResNet50 (frozen backbone, then fine-tuning the last block)
 5. Evaluation on the test set: accuracy, macro precision / recall / F1, confusion matrices
@@ -27,12 +27,12 @@ This project classifies brain MRI images into four classes (glioma, meningioma, 
 | ResNet50 (frozen) | 0.8681 | 0.8655 | 44 |
 | VGG16 (frozen) | 0.8212 | 0.8143 | 67 |
 
-Over three independent runs of the same code, the accuracy of the fine-tuned VGG16 and ResNet50 was 92.7 ± 0.4% and 91.9 ± 0.6%, so their difference is within run-to-run variation. Results change slightly between runs because GPU training is not fully deterministic. The full table is in `results/model_comparison.csv` and the figures are the `fig_*.png` files in the repository root.
+The reported numbers come from the final execution of the notebook (fine-tuned VGG16 92.56%, ResNet50 92.50%). In an earlier execution they were 93.1% and 91.3%, so the gap between the two networks changes between runs. Results change slightly between runs because GPU training is not fully deterministic. The full table is in `results/model_comparison.csv` and the figures are the `fig_*.png` files in the repository root.
 
 ## How to run
-The notebook was run on **Kaggle** (GPU T4 x2, Internet on, to download the ImageNet weights) with the dataset above attached. Open `ARTI407_Brain_Tumor_MRI_Classification.ipynb`, attach the dataset, and run all cells from top to bottom (about 40 minutes). The dataset path in Step 1 (`/kaggle/input/datasets/masoudnickparvar/brain-tumor-mri-dataset`) must be changed if the notebook is run outside Kaggle. Required packages are in `requirements.txt`.
+The notebook was run on **Kaggle** (GPU T4 x2, Internet on, to download the ImageNet weights) with the dataset above attached. Open `ARTI407_Brain_Tumor_MRI_Classification.ipynb` (repository root), attach the dataset, and run all cells from top to bottom (about 40 minutes). The dataset path in Step 1 (`/kaggle/input/datasets/masoudnickparvar/brain-tumor-mri-dataset`) must be changed if the notebook is run outside Kaggle. Required packages are in `requirements.txt`.
 
 ## Limitations
-- The test set comes from a different distribution than the training folder, which explains the gap between validation and test accuracy.
-- Glioma is the hardest class (recall about 77%); it is mostly confused with meningioma and, in some T2/FLAIR slices, with "no tumor".
+- The test folder most likely comes from a somewhat different distribution than the training folder (validation accuracy was about 96%, test accuracy about 92.5%).
+- Glioma is the hardest class (recall about 75–77%); it is mostly confused with meningioma and, less often, with "no tumor".
 - The model may partly rely on image type and slice orientation rather than the lesion; Grad-CAM on a small sample suggests this but does not prove it.
