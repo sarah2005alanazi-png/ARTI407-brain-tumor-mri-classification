@@ -30,7 +30,7 @@ This project classifies brain MRI images into four classes (glioma, meningioma, 
 The reported numbers come from the final execution of the notebook (fine-tuned VGG16 92.56%, ResNet50 92.50%). In an earlier execution they were 93.1% and 91.3%, so the gap between the two networks changes between runs. Results change slightly between runs because GPU training is not fully deterministic. The full table is in `results/model_comparison.csv` and the figures are the `fig_*.png` files in the repository root.
 
 ## How to run
-The notebook was run on **Kaggle** (GPU T4 x2, Internet on, to download the ImageNet weights) with the dataset above attached. Open `ARTI407_Brain_Tumor_MRI_Classification.ipynb` (repository root), attach the dataset, and run all cells from top to bottom (about 40 minutes). The dataset path in Step 1 (`/kaggle/input/datasets/masoudnickparvar/brain-tumor-mri-dataset`) must be changed if the notebook is run outside Kaggle. Required packages are in `requirements.txt`.
+The notebook was run on **Kaggle** (GPU T4 x2, Internet on, to download the ImageNet weights) with the dataset above attached. Open `ARTI407_Brain_Tumor_MRI_Classification1.ipynb` (repository root), attach the dataset, and run all cells from top to bottom (about 40 minutes). The dataset path in Step 1 (`/kaggle/input/datasets/masoudnickparvar/brain-tumor-mri-dataset`) must be changed if the notebook is run outside Kaggle. Required packages are in `requirements.txt`.
 
 ## Limitations
 - The test folder most likely comes from a somewhat different distribution than the training folder (validation accuracy was about 96%, test accuracy about 92.5%).
